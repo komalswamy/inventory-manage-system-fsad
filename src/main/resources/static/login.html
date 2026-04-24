@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🔐 Login</title>
+<style>
+body{
+    font-family: Arial;
+    background:#0f2027;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    background:#2c5364;
+    padding:30px;
+    border-radius:12px;
+    width:300px;
+}
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+button{
+    width:100%;
+    padding:10px;
+    background:#00c6ff;
+    border:none;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>🔐 Login</h2>
+
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+<button onclick="signup()">Signup</button>
+
+</div>
+
+<script>
+
+function signup(){
+fetch("http://localhost:8081/auth/signup",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+username:username.value,
+password:password.value
+})
+})
+.then(r=>r.text())
+.then(alert);
+}
+
+function login(){
+fetch("http://localhost:8081/auth/login",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+username:username.value,
+password:password.value
+})
+})
+.then(r=>r.text())
+.then(msg=>{
+alert(msg);
+if(msg.includes("successful")){
+window.location.href="index.html";
+}
+});
+}
+
+</script>
+
+</body>
+</html>S
